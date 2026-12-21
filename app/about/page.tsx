@@ -108,7 +108,7 @@ export default function About() {
         </section>
 
         <p className="mx-auto mt-6 max-w-2xl text-center text-[14px] leading-relaxed text-balance text-black/60 md:mt-8">
-          Special thanks to Ryan, Nihar&nbsp;J, James, Ronald, Kiane, Cobbi,
+          Special thanks to our wonderful team: Ryan, Nihar&nbsp;J, James, Ronald, Kiane, Cobbi,
           Titiksha, Andrew, Arnav, Sadman, Syafino, Nihar&nbsp;K, Sairaj, Dev,
           and many others.
         </p>
