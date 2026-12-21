@@ -107,11 +107,15 @@ export default function About() {
           ))}
         </section>
 
-        <p className="mx-auto mt-6 max-w-2xl text-center text-[14px] leading-relaxed text-balance text-black/60 md:mt-8">
-          Special thanks to our wonderful team: Ryan, Nihar&nbsp;J, James, Ronald, Kiane, Cobbi,
-          Titiksha, Andrew, Arnav, Sadman, Syafino, Nihar&nbsp;K, Sairaj, Dev,
-          and many others.
-        </p>
+        <section className="mx-auto mt-8 max-w-2xl text-center md:mt-12">
+          <h2 className="font-serif text-2xl font-normal tracking-[-0.025em] md:text-3xl">
+            Our Team Members
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-balance text-black/70 md:text-lg">
+            Ryan, Nihar&nbsp;J, James, Ronald, Kiane, Cobbi, Titiksha, Andrew,
+            Arnav, Sadman, Syafino, Nihar&nbsp;K, Sairaj, Dev, and many others.
+          </p>
+        </section>
 
         <section className="mx-auto mt-10 grid max-w-5xl items-center gap-7 border-t border-black/10 pt-10 pb-16 md:mt-20 md:grid-cols-[1.12fr_1fr] md:gap-12 md:py-20 lg:gap-16">
           <Image
