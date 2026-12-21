@@ -16,6 +16,7 @@ const LINKS = [
   {
     title: 'Company',
     items: [
+      { label: 'About us', href: '/about' },
       { label: 'Support', href: '/support' },
       { label: 'Contact', href: `mailto:${CONTACT_EMAIL}` },
     ],

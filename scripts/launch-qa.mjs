@@ -131,6 +131,32 @@ assert(
 );
 verifyBadges(home.storeBadges, 4, 'home');
 
+for (const region of ['nav', 'footer']) {
+  assert(
+    await page.locator(`${region} a[href="/about"]`).isVisible(),
+    `home: missing About link in ${region}`
+  );
+}
+
+const about = await inspectPage('/about');
+assert(about.canonical?.endsWith('/about'), '/about: incorrect canonical URL');
+const founders = [
+  ['Yifan Luo', 'https://www.linkedin.com/in/luo-yifan/', 'https://yifanluo.dev/'],
+  ['Suhaan Khan', 'https://www.linkedin.com/in/suhaankhan/', 'https://www.suhaankhan.com/'],
+];
+for (const [name, linkedin, website] of founders) {
+  const profile = page.locator('article').filter({ hasText: name });
+  assert(await profile.getByText('Co-founder', { exact: true }).isVisible(), `/about: missing role for ${name}`);
+  const portrait = profile.getByRole('img', { name });
+  assert(
+    await portrait.isVisible() && await portrait.evaluate((img) => img.naturalWidth > 0),
+    `/about: missing portrait for ${name}`
+  );
+  for (const href of [linkedin, website]) {
+    assert(await profile.locator(`a[href="${href}"]`).isVisible(), `/about: missing ${href} for ${name}`);
+  }
+}
+
 const beta = await inspectPage('/beta');
 assert(
   beta.text.toLowerCase().includes('download framelight.') &&
